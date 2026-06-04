@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse | The Truth About Green Energy</title>
+    <style>
+        /* Global Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #1b4332;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            color: #74c69d;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #52b788;
+        }
+
+        /* Back to Home Button Style */
+        .home-btn {
+            background-color: #52b788;
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s !important;
+        }
+
+        .home-btn:hover {
+            background-color: #40916c !important;
+        }
+
+        /* Sections Common Style */
+        section {
+            padding: 5rem 2rem 3rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #1b4332;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        p {
+            max-width: 800px;
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #555;
+        }
+
+        /* Home Section */
+        #home {
+            background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(27, 67, 50, 0.85)), url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: white;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        #home p {
+            color: #d8f3dc;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: #52b788;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .cta-btn:hover {
+            background-color: #74c69d;
+            transform: translateY(-3px);
+        }
+
+        /* Pros & Cons Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .pro-card h3 { color: #2d6a4f; }
+        .con-card h3 { color: #b7094c; }
+
+        /* Pricing Table Styles */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1rem 1.5rem;
+        }
+
+        th {
+            background-color: #2d6a4f;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e9ecef;
+        }
+
+        /* Bottom Back to Home Button Wrapper */
+        .bottom-nav {
+            margin-top: 3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #home h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for mobile preview */
+            th, td { padding: 0.8rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">🌿 EcoPulse</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#pros">The Good</a></li>
+                    <li><a href="#cons">The Bad</a></li>
+                    <li><a href="#prices">The Cost</a></li>
+                    <li><a href="#home" class="home-btn">🏠 Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <h1>Powering Tomorrow, Cleanly</h1>
+        <p>Demystifying green energy. Explore the benefits, the drawbacks, and what it actually costs to switch to a sustainable future.</p>
+        <a href="#pros" class="cta-btn">Learn More</a>
+    </section>
+
+    <section id="pros">
+        <h2>The Good Things</h2>
+        <p>Renewable energy is rapidly changing the world for the better. Here is why the global shift is happening right now.</p>
+        
+        <div class="grid-container">
+            <div class="card pro-card">
+                <h3>Infinite Supply</h3>
+                <p>Unlike fossil fuels, sources like sunlight, wind, and water are inherently inexhaustible. We will never run out of them.</p>
+            </div>
+            <div class="card pro-card">
+                <h3>Zero Direct Emissions</h3>
+                <p>Green energy systems produce little to no greenhouse gases during operation, drastically fighting climate change and air pollution.</p>
+            </div>
+            <div class="card pro-card">
+                <h3>Job Creation</h3>
+                <p>The renewable sector creates millions of jobs globally in manufacturing, installation, engineering, and maintenance.</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#home" class="cta-btn">Back to Home Screen</a>
+        </div>
+    </section>
+
+    <section id="cons" style="background-color: #fdf0f0;">
+        <h2>The Bad Things</h2>
+        <p>While vital for our future, green energy technology still has significant hurdles and limitations that society must overcome.</p>
+        
+        <div class="grid-container">
+            <div class="card con-card">
+                <h3>Intermittency Issues</h3>
+                <p>The wind doesn't always blow, and the sun doesn't shine at night. Energy storage technology (batteries) is still evolving to fix this.</p>
+            </div>
+            <div class="card con-card">
+                <h3>High Initial Investment</h3>
+                <p>Building wind farms, manufacturing solar panels, and upgrading grid infrastructure requires enormous upfront capital.</p>
+            </div>
+            <div class="card con-card">
+                <h3>Geographic Constraints</h3>
+                <p>Not all regions are built equal. Some places lack optimal sunlight, strong wind corridors, or access to rushing water for hydro power.</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#home" class="cta-btn" style="background-color: #b7094c;">Back to Home Screen</a>
+        </div>
+    </section>
+
+    <section id="prices">
+        <h2>The Cost of Green Energy</h2>
+        <p>How much does it cost? Here is a breakdown of the average Levelized Cost of Energy (LCOE) globally per megawatt-hour (MWh), compared to traditional fossil fuels.</p>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Energy Source</th>
+                        <th>Average Global Cost (per MWh)</th>
+                        <th>Trend Outlook</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Solar PV (Utility-scale)</strong></td>
+                        <td>$30 – $50</td>
+                        <td>📉 Rapidly Decreasing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Onshore Wind</strong></td>
+                        <td>$35 – $60</td>
+                        <td>📉 Decreasing steadily</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Offshore Wind</strong></td>
+                        <td>$75 – $110</td>
+                        <td>📉 High startup but falling fast</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Natural Gas / Coal</strong></td>
+                        <td>$50 – $120+</td>
+                        <td>📈 Volatile & rising due to carbon taxes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#home" class="cta-btn">Back to Home Screen</a>
+        </div>
+    </section>
+
+</body>
+</html>
